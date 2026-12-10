@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "office-rar-unlock"
+version = "1.0.0"
+description = "Unlock supported Microsoft Office documents and convert encrypted RAR archives to ZIP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastapi>=0.115.12,<1",
+    "msoffcrypto-tool>=5.4,<6",
+    "python-multipart>=0.0.26,<1",
+    "rarfile>=4.2,<5",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.28,<1"]
+
+[project.scripts]
+file-unlock = "file_unlocker.cli:main"
+
+[tool.setuptools.package-data]
+file_unlocker = ["static/*"]
