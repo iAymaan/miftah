@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فك تشفير مستندات Office وتحويل أرشيفات RAR المحمية إلى ZIP باستخدام كلمة المرور الحالية.">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>مِفتاح | فك تشفير الملفات</title>
+  <link rel="icon" href="/static/logo.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a data-text="skip" class="skip-link" href="#unlock">انتقل إلى الأداة</a>
+  <header class="page-header">
+    <div class="page-width nav">
+      <a class="brand" href="/" data-label="homeLabel" aria-label="مِفتاح، الصفحة الرئيسية">
+        <img src="/static/logo.png" alt="" width="34" height="34">
+        <span data-text="brand">مِفتاح</span>
+      </a>
+      <nav data-label="navigation" aria-label="القائمة الرئيسية">
+        <a data-text="how" href="#how">طريقة الاستخدام</a>
+        <a data-text="openFile" class="nav-button" href="#unlock">افتح ملفًا</a>
+        <button class="language" id="language" type="button" lang="en">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="page-width hero-inner">
+        <div class="hero-copy">
+          <h1 id="title"><span data-text="heroFirst">فكّ تشفير</span><br><span data-text="heroSecond">ملفاتك بسهولة.</span></h1>
+          <p data-text="intro">احصل على نسخة غير مشفّرة من مستند Office أو حوّل أرشيف RAR إلى ZIP باستخدام كلمة المرور الحالية.</p>
+          <a class="button hero-button" href="#unlock"><span data-text="start">ابدأ الآن</span><span class="hero-arrow" aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="/static/hero.webp" alt="" width="600" height="450" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="unlock" class="tool-section page-width" aria-labelledby="tool-title">
+      <div class="section-heading">
+        <h2 id="tool-title" data-text="openProtected">افتح ملفًا محميًا</h2>
+        <p data-text="toolIntro">اختر نوع الملف ثم أدخل كلمة مروره الحالية.</p>
+      </div>
+
+      <noscript><p class="noscript">تحتاج الأداة إلى JavaScript. This tool requires JavaScript.</p></noscript>
+      <form class="tool-card" id="unlock-form" novalidate>
+        <fieldset class="types">
+          <legend data-text="fileType" class="visually-hidden">نوع الملف</legend>
+          <label class="type-option">
+            <input type="radio" name="format" value="office" checked>
+            <span class="type-tile">
+              <img src="/static/office.png" alt="" width="42" height="42">
+              <span><strong data-text="office">مستندات Office</strong><small dir="ltr">Word, Excel, PowerPoint</small></span>
+              <i class="selection-mark" aria-hidden="true"></i>
+            </span>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="format" value="rar">
+            <span class="type-tile">
+              <img src="/static/rar.png" alt="" width="42" height="42">
+              <span><strong data-text="rar">أرشيف RAR</strong><small data-text="rarSubtitle">النتيجة بصيغة ZIP</small></span>
+              <i class="selection-mark" aria-hidden="true"></i>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="file-box" id="file-box">
+          <input class="visually-hidden" id="file-input" type="file" name="file" required
+                 accept=".doc,.docx,.docm,.dot,.dotx,.dotm,.xls,.xlsx,.xlsm,.xlsb,.xlt,.xltx,.xltm,.ppt,.pptx,.pptm,.pot,.potx,.potm,.pps,.ppsx,.ppsm">
+          <label class="drop-zone" for="file-input">
+            <img id="file-icon" src="/static/upload.png" alt="" width="42" height="42">
+            <span class="drop-title"><bdi id="selected-name" hidden></bdi><span id="drop-title"><span data-text="drop">اسحب ملفك إلى هنا أو</span> <span class="choose" data-text="choose">اختر ملفًا</span></span></span>
+            <span id="file-types" class="file-types"><bdi dir="ltr">DOCX, XLSX, PPTX</bdi> وغيرها · الحد 100 ميبيبايت</span>
+          </label>
+          <button type="button" id="remove-file" class="remove-file" data-label="remove" aria-label="إزالة الملف" hidden>×</button>
+        </div>
+
+        <label data-text="password" class="field-label" for="password">كلمة مرور الملف</label>
+        <div class="password-field">
+          <input type="password" id="password" name="password" dir="auto" maxlength="1024"
+                 data-placeholder="passwordHint" placeholder="أدخل كلمة المرور الحالية" autocomplete="off" required>
+          <button type="button" id="toggle-password" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+        </div>
+        <button id="submit" class="button submit-button" type="submit">فك التشفير</button>
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+        <a id="download" class="download" hidden>تنزيل النتيجة</a>
+        <p class="privacy-note" id="privacy-note"></p>
+      </form>
+    </section>
+
+    <section id="how" class="how-section" aria-labelledby="how-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="how-title" data-text="how">طريقة الاستخدام</h2>
+        </div>
+        <ol class="steps">
+          <li><img src="/static/upload.png" alt="" width="38" height="38"><h3 data-text="stepOne">اختر ملفك</h3><p data-text="stepOneHelp">ارفع مستند Word أو Excel أو PowerPoint، أو أرشيف RAR.</p></li>
+          <li><img src="/static/password.png" alt="" width="38" height="38"><h3 data-text="stepTwo">أدخل كلمة المرور</h3><p data-text="stepTwoHelp">استخدم كلمة المرور التي تفتح الملف حاليًا.</p></li>
+          <li><img src="/static/download.png" alt="" width="38" height="38"><h3 data-text="stepThree">نزّل النسخة الجديدة</h3><p data-text="stepThreeHelp">يحتفظ مستند Office بصيغته، وتنتقل محتويات RAR إلى ZIP.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-width footer">
+    <span data-text="openSource">مِفتاح · مشروع مفتوح المصدر</span>
+    <span data-text="privacy">تُعالج الملفات على الجهاز الذي يشغّل الأداة.</span>
+  </footer>
+</body>
+</html>
